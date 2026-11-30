@@ -1,0 +1,201 @@
+{
+  "retrieved_utc": "2026-11-30T08:00:22.066287+00:00",
+  "sources": {
+    "tps00014": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tps00014?lang=EN&freq=A&sinceTimePeriod=2013&untilTimePeriod=2024&geo=AT&geo=BE&geo=BG&geo=HR&geo=CY&geo=CZ&geo=DK&geo=EE&geo=FI&geo=FR&geo=DE&geo=EL&geo=HU&geo=IE&geo=IT&geo=LV&geo=LT&geo=LU&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SK&geo=SI&geo=ES&geo=SE",
+      "updated": "2026-11-26T11:00:00+0100",
+      "filters": {}
+    },
+    "yth_demo_030": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/yth_demo_030?lang=EN&freq=A&sinceTimePeriod=2013&untilTimePeriod=2024&unit=AVG&geo=AT&geo=BE&geo=BG&geo=HR&geo=CY&geo=CZ&geo=DK&geo=EE&geo=FI&geo=FR&geo=DE&geo=EL&geo=HU&geo=IE&geo=IT&geo=LV&geo=LT&geo=LU&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SK&geo=SI&geo=ES&geo=SE",
+      "updated": "2026-04-16T23:00:00+0200",
+      "filters": {
+        "unit": "AVG"
+      }
+    },
+    "ilc_lvho07a": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07a?lang=EN&freq=A&sinceTimePeriod=2013&untilTimePeriod=2024&unit=PC&age=Y15-29&sex=T&rskpovth=TOTAL&geo=AT&geo=BE&geo=BG&geo=HR&geo=CY&geo=CZ&geo=DK&geo=EE&geo=FI&geo=FR&geo=DE&geo=EL&geo=HU&geo=IE&geo=IT&geo=LV&geo=LT&geo=LU&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SK&geo=SI&geo=ES&geo=SE",
+      "updated": "2026-10-29T23:00:00+0100",
+      "filters": {
+        "unit": "PC",
+        "age": "Y15-29",
+        "sex": "T",
+        "rskpovth": "TOTAL"
+      }
+    },
+    "tipsho60": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tipsho60?lang=EN&freq=A&sinceTimePeriod=2013&untilTimePeriod=2024&unit=PTIR_LT_AVG&geo=AT&geo=BE&geo=BG&geo=HR&geo=CY&geo=CZ&geo=DK&geo=EE&geo=FI&geo=FR&geo=DE&geo=EL&geo=HU&geo=IE&geo=IT&geo=LV&geo=LT&geo=LU&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SK&geo=SI&geo=ES&geo=SE",
+      "updated": "2026-11-03T11:00:00+0100",
+      "filters": {
+        "unit": "PTIR_LT_AVG"
+      }
+    }
+  },
+  "field_selectors": {
+    "marriage_age_male": [
+      "tps00014",
+      {
+        "indic_de": "MAGEMAR1"
+      }
+    ],
+    "marriage_age_female": [
+      "tps00014",
+      {
+        "indic_de": "FAGEMAR1"
+      }
+    ],
+    "leaving_home_age": [
+      "yth_demo_030",
+      {
+        "sex": "T"
+      }
+    ],
+    "leaving_home_age_male": [
+      "yth_demo_030",
+      {
+        "sex": "M"
+      }
+    ],
+    "leaving_home_age_female": [
+      "yth_demo_030",
+      {
+        "sex": "F"
+      }
+    ],
+    "housing_overburden_youth_pct": [
+      "ilc_lvho07a",
+      {}
+    ],
+    "house_price_income_relative_index": [
+      "tipsho60",
+      {}
+    ]
+  },
+  "coverage_countries_per_year": {
+    "2013": {
+      "marriage_age_male": 23,
+      "marriage_age_female": 23,
+      "leaving_home_age": 27,
+      "leaving_home_age_male": 27,
+      "leaving_home_age_female": 27,
+      "housing_overburden_youth_pct": 27,
+      "house_price_income_relative_index": 27,
+      "marriage_age_sex_mean": 23
+    },
+    "2014": {
+      "marriage_age_male": 24,
+      "marriage_age_female": 24,
+      "leaving_home_age": 27,
+      "leaving_home_age_male": 27,
+      "leaving_home_age_female": 27,
+      "housing_overburden_youth_pct": 27,
+      "house_price_income_relative_index": 27,
+      "marriage_age_sex_mean": 24
+    },
+    "2015": {
+      "marriage_age_male": 23,
+      "marriage_age_female": 23,
+      "leaving_home_age": 27,
+      "leaving_home_age_male": 27,
+      "leaving_home_age_female": 27,
+      "housing_overburden_youth_pct": 27,
+      "house_price_income_relative_index": 27,
+      "marriage_age_sex_mean": 23
+    },
+    "2016": {
+      "marriage_age_male": 24,
+      "marriage_age_female": 24,
+      "leaving_home_age": 27,
+      "leaving_home_age_male": 27,
+      "leaving_home_age_female": 27,
+      "housing_overburden_youth_pct": 27,
+      "house_price_income_relative_index": 27,
+      "marriage_age_sex_mean": 24
+    },
+    "2017": {
+      "marriage_age_male": 24,
+      "marriage_age_female": 24,
+      "leaving_home_age": 27,
+      "leaving_home_age_male": 27,
+      "leaving_home_age_female": 27,
+      "housing_overburden_youth_pct": 27,
+      "house_price_income_relative_index": 27,
+      "marriage_age_sex_mean": 24
+    },
+    "2018": {
+      "marriage_age_male": 21,
+      "marriage_age_female": 21,
+      "leaving_home_age": 27,
+      "leaving_home_age_male": 27,
+      "leaving_home_age_female": 27,
+      "housing_overburden_youth_pct": 27,
+      "house_price_income_relative_index": 27,
+      "marriage_age_sex_mean": 21
+    },
+    "2019": {
+      "marriage_age_male": 20,
+      "marriage_age_female": 20,
+      "leaving_home_age": 27,
+      "leaving_home_age_male": 27,
+      "leaving_home_age_female": 27,
+      "housing_overburden_youth_pct": 27,
+      "house_price_income_relative_index": 27,
+      "marriage_age_sex_mean": 20
+    },
+    "2020": {
+      "marriage_age_male": 22,
+      "marriage_age_female": 22,
+      "leaving_home_age": 27,
+      "leaving_home_age_male": 27,
+      "leaving_home_age_female": 27,
+      "housing_overburden_youth_pct": 27,
+      "house_price_income_relative_index": 27,
+      "marriage_age_sex_mean": 22
+    },
+    "2021": {
+      "marriage_age_male": 22,
+      "marriage_age_female": 22,
+      "leaving_home_age": 27,
+      "leaving_home_age_male": 27,
+      "leaving_home_age_female": 27,
+      "housing_overburden_youth_pct": 26,
+      "house_price_income_relative_index": 27,
+      "marriage_age_sex_mean": 22
+    },
+    "2022": {
+      "marriage_age_male": 21,
+      "marriage_age_female": 21,
+      "leaving_home_age": 27,
+      "leaving_home_age_male": 27,
+      "leaving_home_age_female": 27,
+      "housing_overburden_youth_pct": 27,
+      "house_price_income_relative_index": 27,
+      "marriage_age_sex_mean": 21
+    },
+    "2023": {
+      "marriage_age_male": 19,
+      "marriage_age_female": 19,
+      "leaving_home_age": 27,
+      "leaving_home_age_male": 27,
+      "leaving_home_age_female": 27,
+      "housing_overburden_youth_pct": 27,
+      "house_price_income_relative_index": 27,
+      "marriage_age_sex_mean": 19
+    },
+    "2024": {
+      "marriage_age_male": 20,
+      "marriage_age_female": 20,
+      "leaving_home_age": 27,
+      "leaving_home_age_male": 27,
+      "leaving_home_age_female": 27,
+      "housing_overburden_youth_pct": 27,
+      "house_price_income_relative_index": 27,
+      "marriage_age_sex_mean": 20
+    }
+  },
+  "missing_values": "JSON null / CSV empty; not zero",
+  "flags": "Original Eurostat observation status; null if no status",
+  "marriage_age_sex_mean": "Unweighted mean of male and female indicators, not official pooled mean.",
+  "house_price_income_relative_index": "100 = long-term average price-to-income ratio for that country.",
+  "country_codes": "ISO alpha-2; eurostat_geo preserves EL for Greece."
+}
