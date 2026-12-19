@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mariage and apartments in Europe</title>
+    <link rel="stylesheet" href="style.css"/>
+
+    <!--knjižnica za zemljevid evrope -->
+    <script src="https://unpkg.com/eurostat-map"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+</head>
+<body>
+    <div class="dashboard">
+        <main class="main-grid">
+            <!-- zemljevid Evrope -->
+            <section class="panel map-panel">
+                <!-- legenda -->
+                <div class="map-legend" role="group" aria-label="legenda zemljevida">
+                    <span class="legend-title">Legend:</span>
+                    <label class="radio-pill">
+                        <input type="radio" name="indicator" value="marriage_age_sex_mean" checked />
+                        <span>Marriage</span>
+                    </label>
+                    <label class="radio-pill">
+                        <input type="radio" name="indicator" value="leaving_home_age" />
+                        <span>Leaving home</span>
+                    </label>
+                    <label class="radio-pill">
+                        <input type="radio" name="indicator" value="house_price_income_relative_index" />
+                        <span>Housing costs</span>
+                    </label>
+                </div>
+
+                <svg id="map"></svg>
+            </section>
+
+            <!-- graf -->
+            <section class="panel graph-panel">
+                <div class="panel-header">
+                    <h2>Graf odhoda od doma glede na starost in ceno stanovanj</h2>
+                </div>
+                <div id="graph"></div>
+            </section>
+        </main>
+
+        <!-- časovnica -->
+        <footer class="timeline-bar">
+                <label for="year-slider" class="timeline-label">
+                    Year: <strong id="year-value">2020</strong>
+                </label>
+                <input
+                    type="range"
+                    id="year-slider"
+                    min="2012"
+                    max="2023"
+                    step="1"
+                    value="2020"
+                />
+                <div class="timeline-ticks">
+                    <span>2012</span>
+                    <span>2013</span>
+                </div>
+        </footer>
+    </div>
+    
+    <script src="map.js"></script>
+    <script src="graph.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

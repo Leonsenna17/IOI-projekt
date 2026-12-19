@@ -1,0 +1,5 @@
+# najprej moremo ustvarit navidezno okolje za zaščito paketov
+# v terminal poženeš: python -m venv .venv\Scripts\activate
+# potem se naložijo vse te knjižnjice
+# pip install -r requirements.txt
+pandas
