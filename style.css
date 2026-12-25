@@ -1,3 +1,12 @@
+.main-grid {
+  flex: 1;
+  display: grid;
+  /* Zemljevid levo, graf desno */
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
 .map-stage {
   width: 100%;
   flex: 1;
@@ -11,6 +20,7 @@
   min-height: 440px;
 }
 
-.graph-panel {
+#graph {
+  position: relative;
   width: 100%;
 }

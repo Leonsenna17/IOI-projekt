@@ -1,19 +1,4 @@
 
-/*const INDICATOR_META = {
-    marriage_age_sex_mean: {
-        label: "Average age at first marriage",
-        unit: "years of age"
-    },
-    leaving_home_age: {
-        label: "Age at leaving home",
-        unit: "years of age"
-    },
-    house_price_income_relative_index: {
-        label: "Relative index of housing prices considering income",
-        unit: "index"
-    }
-};
-*/
 const INDICATORS = [
     'marriage_age_sex_mean',
     'leaving_home_age',
@@ -27,6 +12,17 @@ const state = {
     indicator: 'marriage_age_sex_mean',
     selectedCountry: null
 };
+
+function selectCountry(countryCode) {
+    const normalized = countryCode ? String(countryCode).trim().toUpperCase() : null;
+    state.selectedCountry = state.selectedCountry === normalized ? null : normalized;
+     if (typeof highlightMapCountry === "function") {
+        highlightMapCountry(state.selectedCountry);
+    }
+    if (typeof drawGraph === "function") {
+        drawGraph(state);
+    }
+}
 
 function getCommonYears(rows, keys) {
     const years = rows
@@ -94,6 +90,5 @@ async function loadData() {
 }
 
 loadData().catch(err =>  console.error(err));
-
 
 
