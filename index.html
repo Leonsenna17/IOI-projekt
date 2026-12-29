@@ -15,56 +15,111 @@
 </head>
 <body>
     <div class="dashboard">
+        
+        <header class="dashboard-header">
+            <h1>Marriage, Housing &amp; Independence</h1>
+            <p>
+                Exploring demographic and housing trends
+                across the European Union
+            </p>
+        </header>
+
+        <!-- časovnica -->
+        <section class="timeline-bar" aria-label="Time controls">
+
+            <div class="timeline-header">
+                <label for="year-slider" class="timeline-label">
+                    Select year
+                </label>
+
+                <strong id="year-value">2020</strong>
+            </div>
+
+            <div class="timeline-controls">
+
+                <button type="button"
+                        id="play-button"
+                        class="play-button"
+                        data-playing="false"
+                        aria-label="Play animation"
+                        title="Play animation">
+
+                    <span class="play-icon" aria-hidden="true"></span>
+
+                </button>
+
+                <div class="timeline-track">
+
+                    <input
+                        type="range"
+                        id="year-slider"
+                        min="2013"
+                        max="2024"
+                        step="1"
+                        value="2020"
+                    />
+
+                    <div class="timeline-ticks"
+                        id="year-ticks"
+                        aria-hidden="true">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
         <main class="main-grid">
             <!-- zemljevid Evrope -->
             <section class="panel map-panel">
-                <!-- legenda -->
-                <div class="map-legend" role="group" aria-label="legenda zemljevida">
-                    <span class="legend-title">Legend:</span>
-                    <label class="radio-pill">
-                        <input type="radio" name="indicator" value="marriage_age_sex_mean" checked />
-                        <span>Marriage</span>
-                    </label>
-                    <label class="radio-pill">
-                        <input type="radio" name="indicator" value="leaving_home_age" />
-                        <span>Leaving home</span>
-                    </label>
-                    <label class="radio-pill">
-                        <input type="radio" name="indicator" value="house_price_income_relative_index" />
-                        <span>Housing costs</span>
-                    </label>
+
+                <div class="panel-header">
+                    <h2>Geographical distribution</h2>
+                    <p>Explore differences between European countries.</p>
                 </div>
 
+                <fieldset class="map-legend">
+                    <legend class="legend-title">Select indicator</legend>
+
+                    <label class="radio-pill">
+                        <input type="radio" name="indicator"
+                            value="marriage_age_sex_mean" checked />
+                        <span>Marriage age</span>
+                    </label>
+
+                    <label class="radio-pill">
+                        <input type="radio" name="indicator"
+                            value="leaving_home_age" />
+                        <span>Leaving home</span>
+                    </label>
+
+                    <label class="radio-pill">
+                        <input type="radio" name="indicator"
+                            value="house_price_income_relative_index" />
+                        <span>Housing costs</span>
+                    </label>
+                </fieldset>
+
                 <svg id="map"></svg>
+
             </section>
 
             <!-- graf -->
             <section class="panel graph-panel">
+
                 <div class="panel-header">
-                    <h2>Graf odhoda od doma glede na starost in ceno stanovanj</h2>
+                    <h2>Housing and independence</h2>
+                    <p>
+                        Relationship between housing costs,
+                        leaving home and marriage age.
+                    </p>
                 </div>
+
                 <div id="graph"></div>
+
             </section>
         </main>
-
-        <!-- časovnica -->
-        <footer class="timeline-bar">
-                <label for="year-slider" class="timeline-label">
-                    Year: <strong id="year-value">2020</strong>
-                </label>
-                <input
-                    type="range"
-                    id="year-slider"
-                    min="2012"
-                    max="2023"
-                    step="1"
-                    value="2020"
-                />
-                <div class="timeline-ticks">
-                    <span>2012</span>
-                    <span>2013</span>
-                </div>
-        </footer>
     </div>
     
     <script src="map.js"></script>

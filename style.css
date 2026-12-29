@@ -1,26 +1,552 @@
-.main-grid {
-  flex: 1;
-  display: grid;
-  /* Zemljevid levo, graf desno */
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 1rem;
-  align-items: stretch;
+
+/* =========================================
+   01. DESIGN TOKENS
+   ========================================= */
+
+:root {
+    /* Colors */
+    --color-background: #f4f6f9;
+    --color-panel: #ffffff;
+    --color-text: #1e293b;
+    --color-text-secondary: #64748b;
+    --color-accent: #3569a8;
+    --color-border: #dce2ea;
+    --color-accent-light: #e8f0fa;
+    --color-hover: #f1f5f9;
+
+    /* Visualization color palette */
+    --viz-blue-1: #dbe9f5;
+    --viz-blue-2: #a8c8e5;
+    --viz-blue-3: #6e9dcc;
+    --viz-blue-4: var(--color-accent);
+    --viz-blue-5: #15375e;
+
+    /* Typography */
+    --font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    --font-size-base: 16px;
+    --font-size-title: 32px;
+    --font-size-heading: 20px;
+    --font-size-small: 14px;
+
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+
+    /* Layout */
+    --border-radius: 12px;
+    --max-width: 1600px;
+
+    /* Timeline */
+    --slider-thumb-size: 18px;
+    --play-button-size: 40px;
 }
 
-.map-stage {
-  width: 100%;
-  flex: 1;
-  min-height: 100%;
-  display: flex;
+
+/* =========================================
+   02. RESET AND BASE STYLES
+   ========================================= */
+
+* {
+    box-sizing: border-box;
 }
+
+body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+
+/* =========================================
+   03. TYPOGRAPHY
+   ========================================= */
+
+h1 {
+    font-size: var(--font-size-title);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: var(--font-size-heading);
+    font-weight: 600;
+}
+
+p {
+    color: var(--color-text-secondary);
+}
+
+
+/* =========================================
+   04. DASHBOARD LAYOUT
+   ========================================= */
+
+.dashboard {
+    max-width: var(--max-width);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: var(--space-xl);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.dashboard-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.main-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: stretch;
+}
+
+
+/* =========================================
+   05. VISUALIZATION PANELS
+   ========================================= */
+
+.panel {
+    min-width: 0;
+    padding: var(--space-lg);
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.panel-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-bottom: var(--space-sm);
+}
+
+.panel-header p {
+    font-size: var(--font-size-small);
+    color: var(--color-text-secondary);
+}
+
+
+/* =========================================
+   06. MAP AND GRAPH
+   ========================================= */
 
 #map {
-  width: 100%;
-  height: 100%;
-  min-height: 440px;
+    display: block;
+    width: 100%;
+    min-height: 440px;
 }
 
 #graph {
-  position: relative;
-  width: 100%;
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* =========================================
+   INDICATOR CONTROLS
+   ========================================= */
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.legend-title {
+    margin-bottom: var(--space-sm);
+    padding: 0;
+
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.radio-pill {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    justify-content: center;
+    gap: var(--space-sm);
+
+    padding: 10px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+
+    background-color: var(--color-panel);
+    color: var(--color-text);
+
+    font-size: var(--font-size-small);
+    font-weight: 500;
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+/* Radio button */
+
+.radio-pill input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    margin: 0;
+}
+
+/* Hover state */
+
+.radio-pill:hover {
+    background-color: var(--color-hover);
+}
+
+/* Selected state */
+
+.radio-pill:has(input:checked) {
+    background-color: var(--color-accent-light);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.radio-pill input:checked + span {
+    font-weight: 700;
+}
+
+/* Keyboard focus */
+
+.radio-pill:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .radio-pill {
+        transition: none;
+    }
+}
+
+
+
+/* =========================================
+   07. TIMELINE
+   ========================================= */
+
+.timeline-bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+
+    padding: var(--space-lg);
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+
+/* Timeline header */
+
+.timeline-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.timeline-label {
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+#year-value {
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-accent);
+}
+
+
+/* Timeline controls */
+
+.timeline-controls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-md);
+}
+
+.timeline-track {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-width: 0;
+}
+
+
+/* Play button */
+
+.play-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--play-button-size);
+    height: var(--play-button-size);
+    padding: 0;
+
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+
+    background-color: var(--color-accent);
+    color: var(--color-panel);
+
+    cursor: pointer;
+}
+
+.play-button:hover {
+    background-color: var(--color-accent-light);
+    color: var(--color-accent);
+}
+
+.play-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Play icon */
+
+.play-icon {
+    display: block;
+    width: 14px;
+    height: 16px;
+
+    background-color: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    transform: translateX(1px);
+}
+
+
+/* Pause icon */
+
+.play-button[data-playing="true"] .play-icon {
+    clip-path: none;
+    transform: none;
+
+    background-color: transparent;
+    border-left: 4px solid currentColor;
+    border-right: 4px solid currentColor;
+}
+
+
+/* Slider */
+
+#year-slider {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+    width: 100%;
+    height: var(--play-button-size);
+    margin: 0;
+
+    background: transparent;
+    cursor: pointer;
+}
+
+
+/* Slider track: Chrome, Edge, Safari */
+
+#year-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 99px;
+    background-color: var(--color-border);
+}
+
+
+/* Slider thumb: Chrome, Edge, Safari */
+
+#year-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+
+    width: var(--slider-thumb-size);
+    height: var(--slider-thumb-size);
+    margin-top: -6px;
+
+    border: 2px solid var(--color-panel);
+    border-radius: 50%;
+    background-color: var(--color-accent);
+}
+
+
+/* Slider track: Firefox */
+
+#year-slider::-moz-range-track {
+    height: 6px;
+    border-radius: 99px;
+    background-color: var(--color-border);
+}
+
+
+/* Slider thumb: Firefox */
+
+#year-slider::-moz-range-thumb {
+    width: var(--slider-thumb-size);
+    height: var(--slider-thumb-size);
+
+    border: 2px solid var(--color-panel);
+    border-radius: 50%;
+    background-color: var(--color-accent);
+}
+
+
+/* Keyboard focus */
+
+.play-button:focus-visible,
+#year-slider:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+
+/* Year labels */
+
+.timeline-ticks {
+    display: flex;
+    justify-content: space-between;
+
+    margin-inline: calc(var(--slider-thumb-size) / 2);
+
+    font-size: var(--font-size-small);
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.timeline-ticks span {
+    display: flex;
+    justify-content: center;
+    width: 0;
+    white-space: nowrap;
+}
+
+.timeline-ticks span.is-active {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+
+/* =========================================
+   08. RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 1100px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard {
+        padding: var(--space-md);
+    }
+
+    .panel {
+        padding: var(--space-md);
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 1100px) and (min-height: 500px) {
+
+    .timeline-bar {
+        position: sticky;
+        top: var(--space-sm);
+        z-index: 100;
+
+        box-shadow: 0 4px 12px rgba(30, 41, 59, 0.08);
+    }
+
+}
+
+/* Timeline labels on smaller screens */
+
+@media (max-width: 850px) {
+
+    .timeline-ticks span {
+        visibility: hidden;
+    }
+
+    .timeline-ticks span:nth-child(2n + 1),
+    .timeline-ticks span:last-child {
+        visibility: visible;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .timeline-bar {
+        padding: var(--space-md);
+    }
+
+    .timeline-ticks {
+        font-size: 12px;
+    }
+
+    .timeline-ticks span:nth-child(n) {
+        visibility: hidden;
+    }
+
+    .timeline-ticks span:nth-child(4n + 1),
+    .timeline-ticks span:last-child {
+        visibility: visible;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .timeline-ticks span:nth-child(n) {
+        visibility: hidden;
+    }
+
+    .timeline-ticks span:nth-child(6n + 1),
+    .timeline-ticks span:last-child {
+        visibility: visible;
+    }
+
 }

@@ -1,6 +1,15 @@
 function drawGraph(state) {
     if (!state || !Array.isArray(state.data) || state.data.length === 0) return;
 
+    const colors = getVisualizationColors();
+
+    const marriageBreaks = getBreaks(
+        {
+            ...state,
+            indicator: 'marriage_age_sex_mean'
+        },
+        colors.length
+    );
     const selected = state.selectedCountry ? String(state.selectedCountry).trim().toUpperCase():null;
 
     const rows = state.data.filter(d =>
@@ -43,14 +52,24 @@ function drawGraph(state) {
                     color: {
                         field: "marriage_age_sex_mean",
                         type: "quantitative",
-                        title: "Povprečna starost ob poroki"
+                        title: "Povprečna starost ob poroki",
+
+                        scale: {
+                            type: "threshold",
+                            domain: marriageBreaks,
+                            range: colors
+                        },
+
+                        legend: {
+                            type: "symbol"
+                        }
                     },
                     size: selected
                         ? { condition: { test: isSelected, value: 280 }, value: 120 }
                         : { value: 140 },
                     opacity: selected
                         ? { condition: { test: isSelected, value: 1 }, value: 0.22 }
-                        : { value: 0.85 },
+                        : { value: 1 },
                     stroke: selected
                         ? { condition: { test: isSelected, value: "#1E2B45" }, value: "#ffffff" }
                         : { value: "#ffffff" },

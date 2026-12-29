@@ -16,21 +16,6 @@ function getMapValues(state) {
     return values;
 }
 
-
-// function for limits between the shades
-function getBreaks(state, nClasses) {
-    const all = state.data
-        .map(d => d[state.indicator])
-        .filter(v => typeof v === 'number' && !Number.isNaN(v));
-    if (all.length === 0) return [];
-
-    const min = Math.min(...all);
-    const max = Math.max(...all);
-    const step = (max-min) /nClasses;
-
-    return Array.from({ length: nClasses -1 }, (_,i) => Math.round((min+step*(i+1))*10)/10);
-}
-
 // Koda države iz elementa zemljevida (podatki d3 ali id, npr. "em-nutsrg-SI")
 function getElementCode(el) {
     const fromData = el.__data__?.properties?.id;
@@ -81,6 +66,7 @@ function highlightMapCountry(selectedCode) {
 
 function drawMap(state) {
     latestState = state;
+    const colors = getVisualizationColors();
 
     if (!euMap) {
         const builtFor = `${state.year}|${state.indicator}`;
@@ -91,8 +77,9 @@ function drawMap(state) {
             .height(600)
             .nutsLevel(0)
             .classificationMethod('threshold')
-            .threshold(getBreaks(state, 5))
-            .numberOfClasses(5)
+            .threshold(getBreaks(state, colors.length))
+            .numberOfClasses(colors.length)
+            .colors(colors)
             .onBuild(() => {
                 euMapReady = true;
                 tagMapCountries();
@@ -109,7 +96,7 @@ function drawMap(state) {
     if (!euMapReady) return;
 
     euMap.statData().setData(getMapValues(state));
-    euMap.threshold(getBreaks(state, 5));
+    euMap.threshold(getBreaks(state, colors.length));
     euMap.updateStatValues();
     tagMapCountries();
     highlightMapCountry(state.selectedCountry);
